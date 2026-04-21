@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SevenMountains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Archivo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ec;
+    --ink: #0a0a0a;
+    --muted: #6b6b6b;
+    --faint: #a8a6a0;
+    --line: #d8d5cc;
+    --warn: #b8452c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  /* ============ Ticker oben ============ */
+  .ticker {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    z-index: 10;
+  }
+
+  .ticker .status { display: flex; align-items: center; gap: 0.55rem; }
+
+  .ticker .dot {
+    width: 6px; height: 6px;
+    background: var(--ink);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .ticker .right { color: var(--faint); }
+
+  /* ============ Hauptbühne (wird zu Türflügeln) ============ */
+  .stage {
+    position: relative;
+    min-height: 100vh;
+    padding: 5rem 3rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 3rem 5rem;
+    animation: fadeIn 1.4s ease-out;
+    background: var(--bg);
+  }
+
+  /* Ticker über volle Breite - nimmt keinen Grid-Raum ein da Ticker fixed */
+  .stage > .ticker-slot {
+    grid-column: 1 / -1;
+    height: 0;
+    overflow: visible;
+  }
+
+  /* Fußzeile über volle Breite */
+  .stage > .bottom {
+    grid-column: 1 / -1;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Linke Spalte: Logo - oben ausgerichtet auf Text-Höhe der rechten Spalte */
+  .col-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 1rem;
+  }
+
+  /* Rechte Spalte: Text + Gate */
+  .col-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 1rem;
+    gap: 5.5rem;
+    max-width: 520px;
+  }
+
+  .mark {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.4vw, 3rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    animation: rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+  }
+
+  .mark .alt { font-weight: 500; }
+
+  .claim {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 1.1rem;
+    animation: rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+    color: var(--ink);
+    max-width: 460px;
+  }
+
+  .intro p + p {
+    margin-top: 1rem;
+  }
+
+  .intro-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .intro-label::before {
+    content: "";
+    width: 24px; height: 1px;
+    background: var(--muted);
+  }
+
+  .gate {
+    max-width: 520px;
+    animation: rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both;
+  }
+
+  .gate-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .gate-label::before {
+    content: "";
+    width: 24px; height: 1px;
+    background: var(--muted);
+  }
+
+  .gate-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 0.5rem;
+    transition: border-color 0.25s;
+  }
+
+  .gate-row.error {
+    border-color: var(--warn);
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .gate-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    padding: 0.5rem 0;
+  }
+
+  .gate-row input::placeholder {
+    color: var(--faint);
+    font-weight: 300;
+  }
+
+  .gate-row button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0 0 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: gap 0.2s;
+  }
+
+  .gate-row button:hover { gap: 1.1rem; }
+
+  .gate-row button .arr {
+    width: 36px; height: 36px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    transition: transform 0.25s;
+  }
+
+  .gate-row button:hover .arr {
+    transform: translateX(3px);
+  }
+
+  .gate-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 1.25rem;
+    min-height: 1rem;
+    transition: color 0.25s;
+  }
+
+  .gate-hint.error { color: var(--warn); }
+
+  /* Rollen-Auswahl */
+  .role-select {
+    margin-bottom: 1.75rem;
+  }
+
+  .role-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .role-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1rem;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .role-option:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .role-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .role-option.selected {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .role-option.locked {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 6px,
+      var(--line) 6px,
+      var(--line) 7px
+    );
+  }
+
+  .role-option.locked:hover {
+    border-color: var(--line);
+    color: var(--muted);
+  }
+
+  .role-option .lock-hint {
+    position: absolute;
+    top: -0.5rem;
+    right: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warn);
+    background: var(--bg);
+    padding: 0 0.35rem;
+  }
+
+  .bottom {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    animation: rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 1.1s both;
+  }
+
+  @media (max-width: 900px) {
+    .stage {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .col-right { max-width: 100%; }
+  }
+
+  @media (max-width: 720px) {
+    .ticker { padding: 1rem 1.5rem; font-size: 0.6rem; letter-spacing: 0.18em; }
+    .stage { padding: 4.5rem 1.5rem 2rem; gap: 2rem; }
+    .col-right { gap: 2.5rem; }
+    .gate-row { flex-direction: column; gap: 1.25rem; }
+    .gate-row button { padding: 0; justify-content: space-between; }
+    .bottom { gap: 1rem; flex-direction: column; }
+  }
+
+  /* ============ TÜR-ANIMATION ============ */
+  /* Zwei Türflügel, die zuerst unsichtbar sind, beim Klick erscheinen
+     (die Seite "verschließt" sich) und dann aufschwingen (Übergang zur Zielseite) */
+  .door {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 50vw;
+    background: var(--bg);
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    padding: 4rem;
+    transition: opacity 0.5s ease, transform 1.8s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .door.left {
+    left: 0;
+    transform-origin: left center;
+    justify-content: flex-end;
+    padding-right: 3rem;
+  }
+
+  .door.right {
+    left: 50vw;
+    transform-origin: right center;
+    justify-content: flex-start;
+    padding-left: 3rem;
+  }
+
+  /* Sehr dezente Struktur, damit Türen massiv wirken */
+  .door::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,0.04) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.04) 100%),
+      repeating-linear-gradient(180deg, rgba(0,0,0,0.008) 0px, rgba(0,0,0,0.008) 1px, transparent 1px, transparent 40px);
+    pointer-events: none;
+  }
+
+  /* Feine Mittelkante */
+  .door.left::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    right: 0;
+    width: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.12) 100%);
+  }
+
+  .door.right::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 0;
+    width: 2px;
+    background: linear-gradient(270deg, transparent 0%, rgba(0,0,0,0.12) 100%);
+  }
+
+  /* Aufdruck auf den Türen */
+  .door-label {
+    position: relative;
+    z-index: 2;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--ink);
+  }
+
+  .door-label.l2 { font-weight: 500; }
+
+  .door-sub {
+    position: absolute;
+    bottom: 3rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .door.left .door-sub { right: 3rem; }
+  .door.right .door-sub { left: 3rem; }
+
+  /* Phase 1: Türen erscheinen (schließen sich über die Seite) */
+  body.doors-closing .door {
+    opacity: 1;
+  }
+
+  /* Phase 2: Türen schwingen auf */
+  body.doors-opening .door {
+    opacity: 1;
+  }
+
+  body.doors-opening .door.left {
+    transform: perspective(2800px) rotateY(-115deg);
+    box-shadow: 40px 0 120px rgba(0,0,0,0.5);
+  }
+
+  body.doors-opening .door.right {
+    transform: perspective(2800px) rotateY(115deg);
+    box-shadow: -40px 0 120px rgba(0,0,0,0.5);
+  }
+
+  /* Hinter den Türen: dunkler Raum mit Willkommenstext */
+  .beyond-dark {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease 0.6s;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  body.doors-opening .beyond-dark { opacity: 1; }
+
+  .beyond-dark .overline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #8a8880;
+  }
+
+  .beyond-dark h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: #f5f3ec;
+    max-width: 720px;
+  }
+
+  .beyond-dark h2 em {
+    font-style: italic;
+    font-weight: 300;
+    color: #c9a961;
+  }
+
+  @media (max-width: 720px) {
+    .door { padding: 2rem; }
+    .door.left { padding-right: 1rem; }
+    .door.right { padding-left: 1rem; }
+    .door-label { font-size: clamp(2rem, 13vw, 4rem); }
+    .door-sub { font-size: 0.55rem; bottom: 1.5rem; }
+    .door.left .door-sub { right: 1rem; }
+    .door.right .door-sub { left: 1rem; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Ticker oben (ist Teil der Stage und wird mit-geklont) -->
+
+<!-- HAUPTSEITE (Original) -->
+<div class="stage original" id="stageOriginal">
+
+  <!-- Ticker über volle Breite -->
+  <div class="ticker-slot">
+    <div class="ticker">
+      <div class="status">
+        <span class="dot"></span>
+        <span>Willkommen</span>
+      </div>
+      <div class="right">49.611° N · 6.131° E</div>
+    </div>
+  </div>
+
+  <!-- Linke Spalte: Logo -->
+  <div class="col-left">
+    <div>
+      <h1 class="mark">
+        seven<br><span class="alt">mountains</span>
+      </h1>
+      <div class="claim">Private Holding · Luxembourg</div>
+    </div>
+  </div>
+
+  <!-- Rechte Spalte: Text + Mail-Gate -->
+  <div class="col-right">
+
+    <div>
+      <div class="intro-label">Über uns</div>
+      <div class="intro">
+        <p>
+          Wir sind eine private Holding mit Fokus auf Beteiligungen und unternehmerische Chancen. Gemeinsam mit ausgewählten Partnern und Kapitalgebern identifizieren wir attraktive Investments und begleiten Unternehmen aktiv.
+        </p>
+        <p>
+          Uns interessieren Ideen, Menschen und nachhaltiges Wachstum. Wir denken unternehmerisch, kommunizieren direkt und setzen auf ein vertrauensvolles Miteinander.
+        </p>
+      </div>
+    </div>
+
+    <form class="gate" id="gateForm" autocomplete="off" novalidate>
+      <div class="gate-label">Stellen Sie sich kurz vor</div>
+
+      <div class="role-select">
+        <div class="role-options" id="roleOptions">
+          <label class="role-option" data-role="investor">
+            <input type="radio" name="role" value="investor" />
+            <span class="role-text">Investor</span>
+          </label>
+          <label class="role-option" data-role="founder">
+            <input type="radio" name="role" value="founder" />
+            <span class="role-text">Gründer / Unternehmer</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="gate-row" id="gateRow">
+        <input
+          type="email"
+          id="gateMail"
+          placeholder="ihre@adresse.com"
+          required
+          spellcheck="false"
+          autocomplete="email"
+        />
+        <button type="submit">
+          Eintreten
+          <span class="arr">→</span>
+        </button>
+      </div>
+      <div class="gate-hint" id="gateHint">
+        Wählen Sie Ihre Rolle und hinterlassen Sie Ihre Adresse.
+      </div>
+    </form>
+
+  </div>
+
+  <!-- Fußzeile über volle Breite -->
+  <div class="bottom">
+    <span>49.611° N · 6.131° E</span>
+    <span>Private Holding</span>
+    <span>© 2026</span>
+    <span>Impressum / Datenschutz</span>
+  </div>
+
+</div>
+
+<!-- Tür-Animation -->
+<div class="beyond-dark" id="beyondDark">
+  <div class="overline">Willkommen</div>
+  <h2>
+    Vielen Dank.<br>
+    <em>Wir freuen uns auf Sie.</em>
+  </h2>
+</div>
+
+<div class="door left" id="doorLeft">
+  <div class="door-label">seven</div>
+  <div class="door-sub">Est. 2026</div>
+</div>
+
+<div class="door right" id="doorRight">
+  <div class="door-label l2">mountains</div>
+  <div class="door-sub">Luxembourg</div>
+</div>
+
+<script>
+  const form = document.getElementById('gateForm');
+  const mail = document.getElementById('gateMail');
+  const row = document.getElementById('gateRow');
+  const hint = document.getElementById('gateHint');
+  const roleOptions = document.getElementById('roleOptions');
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  // === Registry: welche Mail hat sich für welche Rolle registriert ===
+  // Struktur: { "mail@example.com": "investor" | "founder" }
+  const REGISTRY_KEY = 'sm_registry';
+
+  function getRegistry() {
+    try {
+      const raw = localStorage.getItem(REGISTRY_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveRegistry(reg) {
+    try { localStorage.setItem(REGISTRY_KEY, JSON.stringify(reg)); } catch (e) {}
+  }
+
+  function getStoredRole(email) {
+    const reg = getRegistry();
+    return reg[email.toLowerCase()] || null;
+  }
+
+  function registerEmail(email, role) {
+    const reg = getRegistry();
+    reg[email.toLowerCase()] = role;
+    saveRegistry(reg);
+  }
+
+  // === Rollen-Auswahl UI ===
+  let selectedRole = null;
+
+  function setRole(role) {
+    selectedRole = role;
+    document.querySelectorAll('.role-option').forEach(opt => {
+      opt.classList.remove('selected');
+      if (opt.dataset.role === role) opt.classList.add('selected');
+    });
+    resetHint();
+  }
+
+  function clearRoleSelection() {
+    selectedRole = null;
+    document.querySelectorAll('.role-option').forEach(opt => {
+      opt.classList.remove('selected');
+    });
+  }
+
+  // Klick auf eine Rollen-Option
+  roleOptions.addEventListener('click', (e) => {
+    const option = e.target.closest('.role-option');
+    if (!option) return;
+    // Bei gesperrten Optionen Klick blockieren
+    if (option.classList.contains('locked')) {
+      e.preventDefault();
+      hint.classList.add('error');
+      hint.textContent = 'Diese Adresse ist bereits in der anderen Rolle registriert.';
+      return;
+    }
+    setRole(option.dataset.role);
+  });
+
+  // Wenn die Mail verändert wird, Sperrzustand der Rollen prüfen
+  function updateRoleLockState() {
+    const val = mail.value.trim().toLowerCase();
+    const existingRole = val && emailPattern.test(val) ? getStoredRole(val) : null;
+
+    document.querySelectorAll('.role-option').forEach(opt => {
+      // Vorher alle Sperr-Hinweise entfernen
+      opt.classList.remove('locked');
+      const oldHint = opt.querySelector('.lock-hint');
+      if (oldHint) oldHint.remove();
+
+      if (existingRole && opt.dataset.role !== existingRole) {
+        opt.classList.add('locked');
+        const lh = document.createElement('span');
+        lh.className = 'lock-hint';
+        lh.textContent = 'Gesperrt';
+        opt.appendChild(lh);
+        // Wenn die gesperrte Rolle aktuell ausgewählt ist: Auswahl zurücksetzen
+        if (selectedRole === opt.dataset.role) {
+          clearRoleSelection();
+        }
+      }
+    });
+
+    // Wenn eine Mail bereits registriert ist und keine Rolle gewählt, Hinweis geben
+    if (existingRole && !selectedRole) {
+      hint.textContent = 'Diese Adresse ist bei uns als ' +
+        (existingRole === 'investor' ? 'Investor' : 'Gründer / Unternehmer') +
+        ' bekannt.';
+    }
+  }
+
+  function resetHint() {
+    hint.classList.remove('error');
+    hint.textContent = 'Wählen Sie Ihre Rolle und hinterlassen Sie Ihre Adresse.';
+  }
+
+  mail.addEventListener('input', () => {
+    hint.classList.remove('error');
+    updateRoleLockState();
+    const val = mail.value.trim();
+    if (emailPattern.test(val)) {
+      const existingRole = getStoredRole(val);
+      if (existingRole && !selectedRole) {
+        // Hinweis siehe updateRoleLockState
+      } else if (!selectedRole) {
+        hint.textContent = 'Wählen Sie Ihre Rolle und hinterlassen Sie Ihre Adresse.';
+      }
+    } else if (!selectedRole) {
+      hint.textContent = 'Wählen Sie Ihre Rolle und hinterlassen Sie Ihre Adresse.';
+    }
+  });
+
+  // === Submit-Handler ===
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = mail.value.trim();
+
+    // Rollenprüfung
+    if (!selectedRole) {
+      hint.classList.add('error');
+      hint.textContent = 'Bitte wählen Sie zuerst Ihre Rolle.';
+      // Optische Hervorhebung der Rollen-Optionen
+      document.querySelectorAll('.role-option:not(.locked)').forEach(opt => {
+        opt.style.animation = 'shake 0.4s ease';
+        setTimeout(() => opt.style.animation = '', 500);
+      });
+      return;
+    }
+
+    // E-Mail-Format
+    if (!emailPattern.test(val)) {
+      row.classList.add('error');
+      hint.classList.add('error');
+      hint.textContent = 'Das war noch keine gültige Adresse.';
+      setTimeout(() => row.classList.remove('error'), 500);
+      mail.focus();
+      return;
+    }
+
+    // Lockout: ist diese Mail schon in der anderen Rolle?
+    const existingRole = getStoredRole(val);
+    if (existingRole && existingRole !== selectedRole) {
+      row.classList.add('error');
+      hint.classList.add('error');
+      hint.textContent = 'Diese Adresse gehört bereits zu einem anderen Bereich.';
+      setTimeout(() => row.classList.remove('error'), 500);
+      return;
+    }
+
+    // Alles gut: registrieren
+    registerEmail(val, selectedRole);
+    try {
+      sessionStorage.setItem('sm_visitor', val);
+      sessionStorage.setItem('sm_role', selectedRole);
+    } catch (err) {}
+
+    hint.textContent = 'Vielen Dank. Einen Moment.';
+
+    const target = selectedRole === 'investor'
+      ? 'sevenmountains_investor.html'
+      : 'sevenmountains_founder.html';
+
+    // Phase 1: Türen schließen sich (werden sichtbar)
+    document.body.classList.add('doors-closing');
+
+    // Phase 2 nach 800ms: Türen öffnen sich
+    setTimeout(() => {
+      document.body.classList.remove('doors-closing');
+      document.body.classList.add('doors-opening');
+    }, 800);
+
+    // Weiterleitung nach kompletter Animation
+    setTimeout(() => {
+      window.location.href = target;
+    }, 3800);
+  });
+
+  // Beim Laden: Rollen-Sperre prüfen (falls Autofill einen Wert setzt)
+  updateRoleLockState();
+</script>
+
+</body>
+</html>
