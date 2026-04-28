@@ -459,13 +459,17 @@
     z-index: 2;
     font-family: 'Archivo', sans-serif;
     font-weight: 800;
-    font-size: clamp(3rem, 8vw, 7rem);
-    line-height: 0.9;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 0.92;
     letter-spacing: -0.05em;
     color: var(--ink);
   }
 
   .door-label.l2 { font-weight: 500; }
+
+  /* Linke Tür: zwei Zeilen seven/mountains */
+  .door-label .dl-1 { font-weight: 800; }
+  .door-label .dl-2 { font-weight: 500; }
 
   .door-sub {
     position: absolute;
@@ -578,7 +582,7 @@
   <div class="col-left">
     <div>
       <h1 class="mark">
-        seven<br><span class="alt">mountains</span>
+        seven<br><span class="alt">mountains</span><br><span class="alt">capital</span>
       </h1>
       <div class="claim">Private Holding · Luxembourg</div>
     </div>
@@ -656,12 +660,15 @@
 </div>
 
 <div class="door left" id="doorLeft">
-  <div class="door-label">seven</div>
+  <div class="door-label">
+    <div class="dl-1">seven</div>
+    <div class="dl-2">mountains</div>
+  </div>
   <div class="door-sub">Est. 2026</div>
 </div>
 
 <div class="door right" id="doorRight">
-  <div class="door-label l2">mountains</div>
+  <div class="door-label l2">capital</div>
   <div class="door-sub">Luxembourg</div>
 </div>
 
