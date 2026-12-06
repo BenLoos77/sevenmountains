@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://seven-mountain-capital.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seven-mountain-capital.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://seven-mountain-capital.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seven-mountain-capital.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seven-mountain-capital.com/"/>
+  </url>
+  <url><loc>https://seven-mountain-capital.com/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seven-mountain-capital.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://seven-mountain-capital.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seven-mountain-capital.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seven-mountain-capital.com/"/>
+  </url>
+  <url><loc>https://seven-mountain-capital.com/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seven-mountain-capital.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://seven-mountain-capital.com/de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seven-mountain-capital.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seven-mountain-capital.com/"/>
+  </url>
+  <url><loc>https://seven-mountain-capital.com/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seven-mountain-capital.com/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://seven-mountain-capital.com/impressum"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seven-mountain-capital.com/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seven-mountain-capital.com/legal-notice"/>
+  </url>
+  <url><loc>https://seven-mountain-capital.com/impressum</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seven-mountain-capital.com/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://seven-mountain-capital.com/impressum"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seven-mountain-capital.com/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seven-mountain-capital.com/legal-notice"/>
+  </url>
+  <url><loc>https://seven-mountain-capital.com/mentions-legales</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seven-mountain-capital.com/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://seven-mountain-capital.com/impressum"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seven-mountain-capital.com/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seven-mountain-capital.com/legal-notice"/>
+  </url>
+  <url><loc>https://seven-mountain-capital.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seven-mountain-capital.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://seven-mountain-capital.com/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seven-mountain-capital.com/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seven-mountain-capital.com/privacy"/>
+  </url>
+  <url><loc>https://seven-mountain-capital.com/datenschutz</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seven-mountain-capital.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://seven-mountain-capital.com/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seven-mountain-capital.com/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seven-mountain-capital.com/privacy"/>
+  </url>
+  <url><loc>https://seven-mountain-capital.com/confidentialite</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seven-mountain-capital.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://seven-mountain-capital.com/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seven-mountain-capital.com/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seven-mountain-capital.com/privacy"/>
+  </url>
+</urlset>
