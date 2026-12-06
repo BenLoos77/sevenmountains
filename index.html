@@ -155,6 +155,7 @@ html.anim .hint::after{content:"";width:1px;height:38px;background:linear-gradie
 
 .cols{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:clamp(40px,6vw,88px)}
 .cols .lead{grid-column:6/13}
+.foc-cols{margin-top:clamp(20px,2.5vw,36px)}
 .fields{list-style:none;margin-top:clamp(56px,8vw,120px);border-top:1px solid rgba(14,14,13,.9)}
 .fields li{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:baseline;padding:clamp(24px,3.2vw,44px) 0;border-bottom:1px solid rgba(14,14,13,.22);isolation:isolate;transition:color .5s var(--ease),padding .5s var(--ease)}
 .fields li::before{content:"";position:absolute;inset:0 calc(var(--m)*-1);background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:-1}
@@ -359,11 +360,11 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
     <p class="eyebrow rv">What we do</p>
     <h2 class="h2 h2w" id="h2a">We invest in projects at the very beginning.</h2>
     <div class="cols"><p class="lead rv">seven mountain capital is a private holding company based in Luxembourg, investing in young companies at home and abroad. We invest alongside a small, hand-picked circle. What matters most to us is that investor, founder and project truly fit, so that each makes the others stronger. We bring capital, know-how and network from day one. Short-term investments are not what we are here for.</p></div>
-    <p class="eyebrow rv foc" lang="de">Fokus</p>
-    <ol class="fields" lang="de">
-      <li class="rv"><span class="no">01</span><h3>Technologie</h3><p>Software und Produkte, die gebaut werden, bevor jemand nach ihnen fragt.</p></li>
-      <li class="rv"><span class="no">02</span><h3>Medien und Werbung</h3><p>Reichweite, Werbeflächen und die Technik dahinter.</p></li>
-      <li class="rv"><span class="no">03</span><h3>Künstliche Intelligenz</h3><p>KI, die am Montagmorgen im Betrieb läuft.</p></li>
+    <p class="eyebrow rv foc">Focus</p>
+    <div class="cols foc-cols"><p class="lead rv">We invest our time and our money only in fields that fascinate us and that we truly understand. We deliberately look for areas where we, as a team, can add real value for founders. That is why we focus on two fields.</p></div>
+    <ol class="fields">
+      <li class="rv"><span class="no">01</span><h3>Technology</h3><p>Software companies and products that help businesses sell, market and run better, with a strong share of AI.</p></li>
+      <li class="rv"><span class="no">02</span><h3>Media</h3><p>Companies and projects in media, marketing and advertising, with a focus on bringing products to market online and at the point of sale.</p></li>
     </ol>
   </section>
 
