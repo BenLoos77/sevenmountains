@@ -320,6 +320,41 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
   .focus .fields li{padding-left:20px;padding-right:20px}
   .focus .fields li+li{border-left:0}
 }
+
+/* Formular-Dialoge */
+.fd{border:0;padding:0;margin:auto;width:min(640px,calc(100vw - 32px));max-height:calc(100svh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(5,8,9,.35);overflow-x:hidden;overflow-y:auto}
+.fd::backdrop{background:rgba(10,14,15,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fd[open]{animation:fdIn .5s var(--ease) both}
+@keyframes fdIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fd[open]{animation:none}}
+.fd-in{padding:clamp(28px,5vw,56px)}
+.fd-x{position:absolute;top:14px;right:14px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer}
+.fd-x svg{width:20px;height:20px}
+.fd-x:focus-visible,.fd input:focus-visible,.fd select:focus-visible,.fd textarea:focus-visible,.fd-s:focus-visible{outline:2px solid var(--lake-d);outline-offset:3px}
+.fd .eyebrow{margin-bottom:18px}
+.fd h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.02;letter-spacing:-.02em;margin-bottom:14px;max-width:16ch}
+.fd .fd-lead{font-size:17px;line-height:1.5;color:var(--grey);margin-bottom:30px;max-width:34em}
+.fd-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 24px}
+.fd-f{display:flex;flex-direction:column;gap:8px}
+.fd-f.fw{grid-column:1/-1}
+.fd label{overflow-wrap:anywhere;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lake-d)}
+.fd input,.fd select,.fd textarea{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(14,14,13,.45);padding:8px 0 9px;border-radius:0;appearance:none;-webkit-appearance:none;width:100%}
+.fd select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+.fd textarea{min-height:132px;resize:vertical;line-height:1.5}
+.fd input:focus,.fd select:focus,.fd textarea:focus{border-bottom-color:var(--ink)}
+.fd-n{font-size:13px;line-height:1.5;color:var(--grey);margin-top:26px}
+.fd-n a{color:inherit}
+.fd-a{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:28px}
+.fd-s{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-size:16px;font-weight:500;color:var(--paper);background:var(--ink);border:1px solid var(--ink);padding:16px 26px 15px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.fd-s svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.fd-s:hover{background:transparent;color:var(--ink)}
+.fd-s:hover svg{transform:translateX(4px)}
+.fd-ok{display:none}
+.fd.done form{display:none}
+.fd.done .fd-ok{display:block}
+.fd-ok p{font-size:17px;line-height:1.5;margin-top:8px;max-width:32em}
+.fd-ok a{color:inherit}
+@media (max-width:600px){.fd-g{grid-template-columns:minmax(0,1fr)}.fd-in{padding:56px 22px 28px}.fd h2{padding-right:28px}}
 </style>
 <link rel="alternate" hreflang="de" href="/de">
 <link rel="alternate" hreflang="en" href="/">
@@ -331,7 +366,7 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
 <header class="hd" id="hd">
   <a class="wm" href="#top" aria-label="seven mountain capital, back to top"><span>seven</span><span>mountain</span><span>capital</span></a>
   <div class="hr"><nav class="lang" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="page">EN</a><span aria-hidden="true">·</span><a href="/fr" hreflang="fr" lang="fr">FR</a><span aria-hidden="true">·</span><a href="/de" hreflang="de" lang="de">DE</a></nav>
-  <a class="hcta" href="mailto:hallo@sevenmountain.com?subject=First%20conversation" lang="en">Start a conversation
+  <a class="hcta" href="mailto:hallo@sevenmountain.com?subject=First%20conversation" data-form="fd-conv" lang="en">Start a conversation
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div>
 </header>
 
@@ -379,7 +414,7 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
           <p class="kick" lang="en">04 · Lakebed</p>
           <h2 class="big" id="t4" lang="en">may discover <em>hidden treasures.</em></h2>
           <div class="act" id="act">
-            <a class="cta" href="mailto:hallo@sevenmountain.com?subject=First%20conversation" lang="en">Start a conversation
+            <a class="cta" href="mailto:hallo@sevenmountain.com?subject=First%20conversation" data-form="fd-conv" lang="en">Start a conversation
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
             <a class="more" href="#was-wir-tun"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg></i><span lang="en">Keep scrolling</span></a>
           </div>
@@ -437,7 +472,7 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
       <p class="lead rv">You are building in technology or media? From us you get business know-how, contacts, capital and people who think along and roll up their sleeves. You do not just get an investor. You get fellow entrepreneurs.<br><br>Interested? Tell us in five sentences what you are planning.</p>
       <div class="grd-c">
         <ol class="five" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
-        <a class="cta rv" href="mailto:hallo@sevenmountain.com?subject=Our%20plan">Send us your plan
+        <a class="cta rv" href="mailto:hallo@sevenmountain.com?subject=Our%20plan" data-form="fd-plan">Send us your plan
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
       </div>
     </div>
@@ -500,7 +535,7 @@ if (!(window.gsap && window.ScrollTrigger && window.Lenis && SEQ.count)){ html.c
 gsap.registerPlugin(ScrollTrigger);
 
 /* ====== Smooth Scroll ====== */
-var lenis = new Lenis({lerp:.085, wheelMultiplier:.9});
+var lenis = new Lenis({lerp:.085, wheelMultiplier:.9}); window.__smcLenis = lenis;
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add(function(t){ lenis.raf(t*1000); });
 gsap.ticker.lagSmoothing(0);
@@ -698,6 +733,87 @@ $$('.mail').forEach(function(a){ a.addEventListener('pointermove',function(e){ v
 
 if (document.readyState==='complete') start(); else window.addEventListener('load', start);
 window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+
+<dialog class="fd" id="fd-conv" aria-labelledby="fd-conv-t" data-lenis-prevent>
+  <button class="fd-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  <div class="fd-in">
+    <form method="dialog" data-kind="conv" novalidate>
+      <p class="eyebrow">Contact</p>
+      <h2 id="fd-conv-t">Start a conversation</h2>
+      <p class="fd-lead">Tell us briefly who you are and what you have in mind. We will get back to you personally.</p>
+      <div class="fd-g">
+        <div class="fd-f"><label for="c-en-n">Name *</label><input id="c-en-n" name="name" autocomplete="name" required></div>
+        <div class="fd-f"><label for="c-en-e">Email *</label><input id="c-en-e" name="email" type="email" autocomplete="email" required></div>
+        <div class="fd-f fw"><label for="c-en-r">I am</label><select id="c-en-r" name="role"><option>An investor</option><option>A founder</option><option>Something else</option></select></div>
+        <div class="fd-f fw"><label for="c-en-m">Your message</label><textarea id="c-en-m" name="msg"></textarea></div>
+      </div>
+      <p class="fd-n">When you click send, your email program opens with your message ready to go. Nothing is stored on this website. More in our <a href="privacy.html">Privacy</a>.</p>
+      <div class="fd-a"><button class="fd-s" type="submit">Send <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></div>
+    </form>
+    <div class="fd-ok" role="status"><h2>Almost there.</h2><p>Your email program should now open with your message. Just hit send there. If nothing happens, write to <a href="mailto:hallo@sevenmountain.com">hallo@sevenmountain.com</a>.</p></div>
+  </div>
+</dialog>
+<dialog class="fd" id="fd-plan" aria-labelledby="fd-plan-t" data-lenis-prevent>
+  <button class="fd-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  <div class="fd-in">
+    <form method="dialog" data-kind="plan" novalidate>
+      <p class="eyebrow">For founders</p>
+      <h2 id="fd-plan-t">Send us your plan</h2>
+      <p class="fd-lead">Five sentences are enough. What are you building, for whom, and where do you stand today?</p>
+      <div class="fd-g">
+        <div class="fd-f"><label for="p-en-n">Name *</label><input id="p-en-n" name="name" autocomplete="name" required></div>
+        <div class="fd-f"><label for="p-en-e">Email *</label><input id="p-en-e" name="email" type="email" autocomplete="email" required></div>
+        <div class="fd-f"><label for="p-en-c">Company or project</label><input id="p-en-c" name="company" autocomplete="organization"></div>
+        <div class="fd-f"><label for="p-en-f">Field</label><select id="p-en-f" name="field"><option>Technology</option><option>Media</option><option>Something else</option></select></div>
+        <div class="fd-f fw"><label for="p-en-p">Your plan in five sentences *</label><textarea id="p-en-p" name="plan" required></textarea></div>
+        <div class="fd-f fw"><label for="p-en-l">Link to deck or website (optional)</label><input id="p-en-l" name="link" type="url" inputmode="url" placeholder="https://"></div>
+      </div>
+      <p class="fd-n">When you click send, your email program opens with your message ready to go. Nothing is stored on this website. More in our <a href="privacy.html">Privacy</a>.</p>
+      <div class="fd-a"><button class="fd-s" type="submit">Send <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></div>
+    </form>
+    <div class="fd-ok" role="status"><h2>Almost there.</h2><p>Your email program should now open with your message. Just hit send there. If nothing happens, write to <a href="mailto:hallo@sevenmountain.com">hallo@sevenmountain.com</a>.</p></div>
+  </div>
+</dialog>
+<script>
+(function(){
+  var L = {c_subj:'First conversation',p_subj:'Our plan',b_name:'Name',b_email:'Email',b_role:'I am',b_msg:'Message',b_company:'Company/project',b_field:'Field',b_plan:'Plan',b_link:'Link'};
+  var TO = 'hallo@sevenmountain.com';
+  function lenis(on){ var l = window.__smcLenis; if (l) { on ? l.start() : l.stop(); } }
+  function open(id){
+    var d = document.getElementById(id); if (!d || !d.showModal) return false;
+    d.classList.remove('done'); d.showModal(); lenis(false);
+    var f = d.querySelector('input'); if (f) setTimeout(function(){ f.focus(); }, 60);
+    return true;
+  }
+  document.querySelectorAll('dialog.fd').forEach(function(d){
+    d.addEventListener('close', function(){ lenis(true); });
+    d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+    d.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ d.close(); }); });
+    var form = d.querySelector('form');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var v = function(n){ var el = form.elements[n]; return el ? el.value.trim() : ''; };
+      var kind = form.getAttribute('data-kind'), subj, lines;
+      if (kind === 'conv') {
+        subj = L.c_subj + ' · ' + v('name');
+        lines = [L.b_name + ': ' + v('name'), L.b_email + ': ' + v('email'), L.b_role + ': ' + v('role'), '', v('msg')];
+      } else {
+        subj = L.p_subj + ' · ' + (v('company') || v('name'));
+        lines = [L.b_name + ': ' + v('name'), L.b_email + ': ' + v('email'), L.b_company + ': ' + v('company'), L.b_field + ': ' + v('field'), L.b_link + ': ' + v('link'), '', L.b_plan + ':', v('plan')];
+      }
+      window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n'));
+      d.classList.add('done');
+      var ok = d.querySelector('.fd-ok h2'); if (ok) { ok.setAttribute('tabindex','-1'); ok.focus(); }
+    });
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[data-form]');
+    if (!a) return;
+    if (open(a.getAttribute('data-form'))) e.preventDefault();
+  });
 })();
 </script>
 </body>
