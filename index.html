@@ -298,6 +298,26 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
 .wm{font-family:"Archivo",Arial,sans-serif;font-weight:500;font-size:17px;line-height:.92;letter-spacing:-.04em}
 .wm span:first-child{font-weight:800}
 @media (max-width:820px){.wm{font-size:15px}}
+
+/* Fokus als eigene Sektion, abgesetzt durch Steinton */
+.focus{background:#E5E3DC;color:var(--ink)}
+.focus .foc-top{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:28px;align-items:end}
+.focus .foc-top .h2{grid-column:1/7;max-width:none}
+.focus .foc-top .lead{grid-column:7/13;max-width:34em}
+.focus .fields{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(56px,7vw,110px);border-top:1px solid rgba(14,14,13,.9)}
+.focus .fields li{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:clamp(240px,24vw,360px);padding:clamp(26px,3vw,44px) clamp(20px,2.6vw,40px) clamp(30px,3.4vw,48px) 0;border-bottom:1px solid rgba(14,14,13,.22)}
+.focus .fields li+li{border-left:1px solid rgba(14,14,13,.22);padding-left:clamp(20px,2.6vw,40px)}
+.focus .fields li::before{inset:0}
+.focus .fields .no,.focus .fields h3,.focus .fields p{grid-column:auto}
+.focus .fields h3{font-size:clamp(2.6rem,6vw,6rem)}
+.focus .fields li{justify-content:flex-start}
+.focus .fields p{max-width:30em;margin-top:auto}
+@media (max-width:820px){
+  .focus .foc-top .h2,.focus .foc-top .lead{grid-column:1/-1}
+  .focus .fields{grid-template-columns:1fr}
+  .focus .fields li{min-height:0;padding-right:0}
+  .focus .fields li+li{border-left:0;padding-left:0}
+}
 </style>
 <link rel="alternate" hreflang="de" href="/de">
 <link rel="alternate" hreflang="en" href="/">
@@ -376,8 +396,11 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
     <p class="eyebrow rv">What we do</p>
     <h2 class="h2 h2w" id="h2a">We invest in projects at the very beginning.</h2>
     <div class="cols"><p class="lead rv">seven mountain capital is a private holding company based in Luxembourg, investing in young companies at home and abroad. We invest alongside a small, hand-picked circle. What matters most to us is that investor, founder and project truly fit, so that each makes the others stronger. We bring capital, know-how and network from day one. Short-term investments are not what we are here for.</p></div>
-    <p class="eyebrow rv foc">Focus</p>
-    <div class="cols foc-cols"><p class="lead rv">We invest our time and our money only in fields that fascinate us and that we truly understand. We deliberately look for areas where we, as a team, can add real value for founders. That is why we focus on two fields.</p></div>
+    </section>
+
+  <section class="sec focus" id="fokus" data-theme="paper">
+    <p class="eyebrow rv">Focus</p>
+    <div class="foc-top"><h2 class="h2 rv">Two fields.</h2><p class="lead rv">We invest our time and our money only in fields that fascinate us and that we truly understand. We deliberately look for areas where we, as a team, can add real value for founders. That is why we focus on two fields.</p></div>
     <ol class="fields">
       <li class="rv"><span class="no">01</span><h3>Technology</h3><p>Software companies and products that help businesses sell, market and run better, with a strong share of AI.</p></li>
       <li class="rv"><span class="no">02</span><h3>Media</h3><p>Companies and projects in media, marketing and advertising, with a focus on bringing products to market online and at the point of sale.</p></li>

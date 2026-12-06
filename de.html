@@ -298,6 +298,26 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
 .wm{font-family:"Archivo",Arial,sans-serif;font-weight:500;font-size:17px;line-height:.92;letter-spacing:-.04em}
 .wm span:first-child{font-weight:800}
 @media (max-width:820px){.wm{font-size:15px}}
+
+/* Fokus als eigene Sektion, abgesetzt durch Steinton */
+.focus{background:#E5E3DC;color:var(--ink)}
+.focus .foc-top{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:28px;align-items:end}
+.focus .foc-top .h2{grid-column:1/7;max-width:none}
+.focus .foc-top .lead{grid-column:7/13;max-width:34em}
+.focus .fields{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(56px,7vw,110px);border-top:1px solid rgba(14,14,13,.9)}
+.focus .fields li{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:clamp(240px,24vw,360px);padding:clamp(26px,3vw,44px) clamp(20px,2.6vw,40px) clamp(30px,3.4vw,48px) 0;border-bottom:1px solid rgba(14,14,13,.22)}
+.focus .fields li+li{border-left:1px solid rgba(14,14,13,.22);padding-left:clamp(20px,2.6vw,40px)}
+.focus .fields li::before{inset:0}
+.focus .fields .no,.focus .fields h3,.focus .fields p{grid-column:auto}
+.focus .fields h3{font-size:clamp(2.6rem,6vw,6rem)}
+.focus .fields li{justify-content:flex-start}
+.focus .fields p{max-width:30em;margin-top:auto}
+@media (max-width:820px){
+  .focus .foc-top .h2,.focus .foc-top .lead{grid-column:1/-1}
+  .focus .fields{grid-template-columns:1fr}
+  .focus .fields li{min-height:0;padding-right:0}
+  .focus .fields li+li{border-left:0;padding-left:0}
+}
 </style>
 <link rel="alternate" hreflang="de" href="/de">
 <link rel="alternate" hreflang="en" href="/">
@@ -376,8 +396,11 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
     <p class="eyebrow rv">Was wir tun</p>
     <h2 class="h2 h2w" id="h2a">Wir beteiligen uns an Projekten in der Anfangsphase.</h2>
     <div class="cols"><p class="lead rv">seven mountain capital ist eine private Holding mit Sitz in Luxembourg und beteiligt sich an jungen Unternehmen im In- und Ausland. Mit uns investiert ein kleiner, ausgesuchter Kreis. Wichtig ist uns, dass Investor, Gründer und Projekt zusammenpassen und sich gegenseitig stärken. Wir bringen Kapital, Know-how und Netzwerk mit, vom ersten Tag an. An kurzfristigen Investments sind wir nicht interessiert.</p></div>
-    <p class="eyebrow rv foc">Fokus</p>
-    <div class="cols foc-cols"><p class="lead rv">Wir investieren unsere Zeit und unser Geld ausschließlich in Themen, die uns selbst faszinieren und von denen wir etwas verstehen. Wir suchen bewusst Felder, in denen wir als Team den Gründern einen echten Mehrwert bringen können. Deshalb konzentrieren wir uns auf zwei Themenfelder.</p></div>
+    </section>
+
+  <section class="sec focus" id="fokus" data-theme="paper">
+    <p class="eyebrow rv">Fokus</p>
+    <div class="foc-top"><h2 class="h2 rv">Zwei Themenfelder.</h2><p class="lead rv">Wir investieren unsere Zeit und unser Geld ausschließlich in Themen, die uns selbst faszinieren und von denen wir etwas verstehen. Wir suchen bewusst Felder, in denen wir als Team den Gründern einen echten Mehrwert bringen können. Deshalb konzentrieren wir uns auf zwei Themenfelder.</p></div>
     <ol class="fields">
       <li class="rv"><span class="no">01</span><h3>Technologie</h3><p>Softwareunternehmen und Softwareprodukte, die Unternehmen helfen, besser zu verkaufen, zu vermarkten und zu arbeiten, mit einem hohen Anteil an KI.</p></li>
       <li class="rv"><span class="no">02</span><h3>Medien</h3><p>Unternehmen und Projekte in Medien, Marketing und Werbung, mit einem Fokus auf die Vermarktung von Produkten online und am Point of Sale.</p></li>

@@ -298,6 +298,26 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
 .wm{font-family:"Archivo",Arial,sans-serif;font-weight:500;font-size:17px;line-height:.92;letter-spacing:-.04em}
 .wm span:first-child{font-weight:800}
 @media (max-width:820px){.wm{font-size:15px}}
+
+/* Fokus als eigene Sektion, abgesetzt durch Steinton */
+.focus{background:#E5E3DC;color:var(--ink)}
+.focus .foc-top{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:28px;align-items:end}
+.focus .foc-top .h2{grid-column:1/7;max-width:none}
+.focus .foc-top .lead{grid-column:7/13;max-width:34em}
+.focus .fields{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(56px,7vw,110px);border-top:1px solid rgba(14,14,13,.9)}
+.focus .fields li{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:clamp(240px,24vw,360px);padding:clamp(26px,3vw,44px) clamp(20px,2.6vw,40px) clamp(30px,3.4vw,48px) 0;border-bottom:1px solid rgba(14,14,13,.22)}
+.focus .fields li+li{border-left:1px solid rgba(14,14,13,.22);padding-left:clamp(20px,2.6vw,40px)}
+.focus .fields li::before{inset:0}
+.focus .fields .no,.focus .fields h3,.focus .fields p{grid-column:auto}
+.focus .fields h3{font-size:clamp(2.6rem,6vw,6rem)}
+.focus .fields li{justify-content:flex-start}
+.focus .fields p{max-width:30em;margin-top:auto}
+@media (max-width:820px){
+  .focus .foc-top .h2,.focus .foc-top .lead{grid-column:1/-1}
+  .focus .fields{grid-template-columns:1fr}
+  .focus .fields li{min-height:0;padding-right:0}
+  .focus .fields li+li{border-left:0;padding-left:0}
+}
 </style>
 <link rel="alternate" hreflang="de" href="/de">
 <link rel="alternate" hreflang="en" href="/">
@@ -376,8 +396,11 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
     <p class="eyebrow rv">Ce que nous faisons</p>
     <h2 class="h2 h2w" id="h2a">Nous investissons dans des projets dès leurs débuts.</h2>
     <div class="cols"><p class="lead rv">seven mountain capital est une société holding privée basée à Luxembourg, qui investit dans de jeunes entreprises au Luxembourg et à l’international. Nous investissons aux côtés d’un cercle restreint et choisi. Ce qui compte le plus pour nous, c’est que l’investisseur, le fondateur et le projet s’accordent vraiment, afin que chacun renforce les autres. Nous apportons capital, savoir-faire et réseau dès le premier jour. Les investissements à court terme ne sont pas notre vocation.</p></div>
-    <p class="eyebrow rv foc">Nos domaines</p>
-    <div class="cols foc-cols"><p class="lead rv">Nous investissons notre temps et notre argent uniquement dans des domaines qui nous passionnent et que nous comprenons vraiment. Nous recherchons délibérément les terrains où, en tant qu’équipe, nous pouvons apporter une réelle valeur aux fondateurs. C’est pourquoi nous nous concentrons sur deux domaines.</p></div>
+    </section>
+
+  <section class="sec focus" id="fokus" data-theme="paper">
+    <p class="eyebrow rv">Nos domaines</p>
+    <div class="foc-top"><h2 class="h2 rv">Deux domaines.</h2><p class="lead rv">Nous investissons notre temps et notre argent uniquement dans des domaines qui nous passionnent et que nous comprenons vraiment. Nous recherchons délibérément les terrains où, en tant qu’équipe, nous pouvons apporter une réelle valeur aux fondateurs. C’est pourquoi nous nous concentrons sur deux domaines.</p></div>
     <ol class="fields">
       <li class="rv"><span class="no">01</span><h3>Technologie</h3><p>Des éditeurs et des produits logiciels qui aident les entreprises à mieux vendre, mieux communiquer et mieux fonctionner, avec une forte part d’IA.</p></li>
       <li class="rv"><span class="no">02</span><h3>Médias</h3><p>Des entreprises et des projets dans les médias, le marketing et la publicité, avec un accent sur la commercialisation de produits en ligne et sur le point de vente.</p></li>
