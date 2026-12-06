@@ -75,6 +75,7 @@ html:not(.anim) .hd{background:var(--ink);padding-bottom:12px}
 .tx{position:relative;z-index:2;padding:0 var(--m) 14vh;max-width:min(100%,1100px)}
 .kick{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px;color:var(--mist);text-shadow:0 1px 12px rgba(5,8,9,.7)}
 .kick::before{content:"";width:42px;height:1px;background:currentColor}
+.kick.sub{margin:clamp(22px,3vw,40px) 0 0 .2em;font-size:clamp(12px,1.05vw,15px);letter-spacing:.22em;color:#F3F1EA}
 .big{font-family:var(--serif);font-weight:500;line-height:1.0;letter-spacing:-.02em;color:var(--mist);text-shadow:0 2px 36px rgba(5,8,9,.5),0 1px 3px rgba(5,8,9,.45)}
 .big em{font-style:italic;letter-spacing:-.015em}
 .l1 .big,.l2 .big,.l3 .big{font-size:clamp(2.6rem,7vw,7.6rem)}
@@ -258,6 +259,7 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
   .l1 .big,.l2 .big,.l3 .big{font-size:clamp(2.5rem,12.6vw,5rem)}
   .l4 .big{font-size:clamp(2.5rem,12vw,4.6rem)}
   .claim{font-size:clamp(4rem,23vw,9rem)!important}
+  .kick.sub{letter-spacing:.12em;font-size:11px}
   html.anim .l0 .tx{left:20px;right:20px;width:auto;top:17vh}
   html.anim .l1 .tx{left:20px;right:20px;width:auto;bottom:13vh}
   html.anim .l2 .tx{left:20px;right:20px;width:auto;top:21vh}
@@ -301,6 +303,7 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
         <img class="kf" src="see/keyframes/k1.jpg" alt="KI-generiertes Bild: ein stiller Bergsee im Morgennebel, ringsum steile Berge" width="2560" height="1429" loading="lazy" decoding="async">
         <div class="tx">
           <h1 class="big claim" id="t0">Dive in <em>early.</em></h1>
+          <p class="kick sub" lang="en">Seed investments in tech and media.</p>
         </div>
       </div>
 
@@ -358,7 +361,7 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
     <p class="eyebrow rv foc">Fokus</p>
     <ol class="fields">
       <li class="rv"><span class="no">01</span><h3>Technologie</h3><p>Software und Produkte, die gebaut werden, bevor jemand nach ihnen fragt.</p></li>
-      <li class="rv"><span class="no">02</span><h3>Werbung und Marketing</h3><p>Die Agenturen, Werkzeuge und Köpfe, die Marken sichtbar machen.</p></li>
+      <li class="rv"><span class="no">02</span><h3>Medien und Werbung</h3><p>Reichweite, Werbeflächen und die Technik dahinter.</p></li>
       <li class="rv"><span class="no">03</span><h3>Künstliche Intelligenz</h3><p>KI, die am Montagmorgen im Betrieb läuft.</p></li>
     </ol>
   </section>
@@ -367,7 +370,7 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
     <div class="hz-track" id="hzTrack">
       <div class="hz-p hz-intro"><h2 id="hz-h" class="hz-t">Wie wir <em>arbeiten</em></h2></div>
       <article class="hz-p"><span class="hz-g" aria-hidden="true">1</span><span class="hz-n">01</span><h3>Mitreden</h3><p>Sie lernen die Gründer kennen und gestalten mit, wenn es um Produkt, Team und den nächsten Schritt geht.</p></article>
-      <article class="hz-p"><span class="hz-g" aria-hidden="true">2</span><span class="hz-n">02</span><h3>Mitarbeiten</h3><p>Wir bringen Erfahrung aus Vertrieb, Marketing und Aufbau ein und arbeiten im Alltag der Unternehmen mit.</p></article>
+      <article class="hz-p"><span class="hz-g" aria-hidden="true">2</span><span class="hz-n">02</span><h3>Mitarbeiten</h3><p>Wir bringen Erfahrung aus Vertrieb, Vermarktung und Aufbau ein und arbeiten im Alltag der Unternehmen mit.</p></article>
       <article class="hz-p"><span class="hz-g" aria-hidden="true">3</span><span class="hz-n">03</span><h3>Türen öffnen</h3><p>Aus unserem Kreis kommen die Anrufe, die Gründer zu Kunden, Partnern und guten Leuten führen, im In- und Ausland.</p></article>
     </div>
     <div class="hz-prog" aria-hidden="true"><i id="hzProg"></i></div>
@@ -388,7 +391,7 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
     <p class="eyebrow rv">Für Gründer</p>
     <h2 class="grd-h" id="grdH"><span class="gl a">Noch am Anfang?</span> <span class="gl b">Genau dann kommen wir.</span></h2>
     <div class="grd-b">
-      <p class="lead rv">Sie gründen in Technologie, Werbung und Marketing oder KI, im In- oder Ausland. Von uns bekommen Sie Kapital, Leute, die in Vertrieb und Marketing mitarbeiten, und die Kontakte eines ganzen Kreises. Schreiben Sie uns in fünf Sätzen, was Sie vorhaben.</p>
+      <p class="lead rv">Sie gründen in Technologie, Medien oder KI, im In- oder Ausland. Von uns bekommen Sie Kapital, Leute, die in Vertrieb und Vermarktung mitarbeiten, und die Kontakte eines ganzen Kreises. Schreiben Sie uns in fünf Sätzen, was Sie vorhaben.</p>
       <div class="grd-c">
         <ol class="five" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
         <a class="cta rv" href="mailto:hallo@sevenmountain.com?subject=Mein%20Vorhaben">Vorhaben per Mail schicken
