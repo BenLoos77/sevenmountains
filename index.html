@@ -192,7 +192,8 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(56px,7vw,96px) var
 .ft p{font-size:14px;line-height:1.55;color:rgba(241,240,236,.78)}
 .ft .l{grid-column:5/10}
 .ft .r{grid-column:10/13;display:flex;flex-direction:column;gap:6px}
-.ft .r span{color:rgba(241,240,236,.78)}
+.ft .r a{color:rgba(241,240,236,.9);text-decoration:none;width:max-content;border-bottom:1px solid transparent;transition:border-color .3s}
+.ft .r a:hover{border-color:currentColor}
 .ft-b{margin-top:56px;padding-top:20px;border-top:1px solid rgba(241,240,236,.2);font-size:12px;color:rgba(241,240,236,.7);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 
@@ -412,7 +413,7 @@ html.anim .rv{opacity:0;transform:translateY(34px)}
   <div class="ft">
     <a class="wm" href="#top" aria-label="seven mountain capital, nach oben"><span>seven</span><span>mountain</span><span>capital</span></a>
     <p class="l">Diese Seite ist kein Angebot und keine Anlageberatung.<br>seven mountain capital S.A., Luxembourg.</p>
-    <p class="r"><span>Impressum</span><span>Datenschutz</span></p>
+    <p class="r"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></p>
   </div>
   <div class="ft-b"><span>Entwurf, nicht produktionsreif. Richtung D, Bergsee.</span><span>Alle Bilder und Videos dieser Seite sind KI-generiert.</span></div>
 </footer>
