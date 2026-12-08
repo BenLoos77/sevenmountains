@@ -9,9 +9,10 @@
 <link rel="preload" as="image" href="see/frames/m/0001.webp" media="(max-width:820px)">
 <link rel="preload" as="image" href="see/frames/d/0001.webp" media="(min-width:821px)">
 <script>
-  /* js = Skripte laufen. anim = volle Fahrt. static = Keyframes als Abfolge (reduced motion).
-     Ohne JS bleibt alles ohne Klasse: statische Abfolge, alles sichtbar. */
-  (function(){var h=document.documentElement;h.classList.add('js');try{h.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'static':'anim');}catch(e){h.classList.add('anim');}})();
+  /* js = Skripte laufen. anim = Fahrt (nur durch Scrollen gesteuert, nichts laeuft von selbst).
+     rm = reduzierte Bewegung (z. B. Samsung "Animationen entfernen"): Fahrt bleibt, ohne Smooth-Scroll und ohne Textbewegung.
+     static = Keyframes als Abfolge, nur wenn Skripte fehlen. Ohne JS bleibt alles ohne Klasse. */
+  (function(){var h=document.documentElement;h.classList.add('js','anim');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('rm');}catch(e){}})();
 </script>
 <style>
 @font-face{font-family:'Gambetta';src:url('fonts/gambetta-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
@@ -536,18 +537,19 @@ if (!(window.gsap && window.ScrollTrigger && window.Lenis && SEQ.count)){ html.c
 gsap.registerPlugin(ScrollTrigger);
 
 /* ====== Smooth Scroll ====== */
-var lenis = new Lenis({lerp:.085, wheelMultiplier:.9}); window.__smcLenis = lenis;
+var RM = html.classList.contains('rm');
+var lenis = new Lenis(RM ? {smoothWheel:false} : {lerp:.085, wheelMultiplier:.9}); window.__smcLenis = lenis;
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add(function(t){ lenis.raf(t*1000); });
 gsap.ticker.lagSmoothing(0);
 var actEl = $('#act');
 actEl.addEventListener('focusout', function(){ actFocus = false; tNow = -1; });
-actEl.addEventListener('focusin', function(){ actFocus = true; tNow = -1; if (tgt<.95) lenis.scrollTo(diveTop + diveSpan*.86, {duration:1.2}); });
+actEl.addEventListener('focusin', function(){ actFocus = true; tNow = -1; if (tgt<.95) lenis.scrollTo(diveTop + diveSpan*.86, {duration:1.2, immediate:RM}); });
 $$('a[href^="#"]').forEach(function(a){
   a.addEventListener('click', function(e){
     var id = a.getAttribute('href'); if (id.length<2 && id!=='#top') return;
     var el = id==='#top' ? document.body : $(id); if (!el) return;
-    e.preventDefault(); lenis.scrollTo(el, {offset:0, duration:id==='#top'?2.4:1.6, easing:function(x){return 1-Math.pow(1-x,4)}});
+    e.preventDefault(); lenis.scrollTo(el, {offset:0, duration:id==='#top'?2.4:1.6, easing:function(x){return 1-Math.pow(1-x,4)}, immediate:RM});
   });
 });
 
@@ -606,12 +608,12 @@ function drawLine(L,t){
     else if (L.fx==='slide') tr = 'translate3d('+((1-e)*(mob?10:7)*vw - x*3*vw)+'px,'+(-x*30)+'%,0)';
     else if (L.fx==='converge') tr = 'translate3d('+((i%2?1:-1)*(1-e)*(mob?14:9)*vw + 0)+'px,'+(-x*40)+'%,0)';
     else tr = 'translate3d(0,'+((1-e)*38)+'%,0) scale('+(0.7+0.3*e)+')';
-    it.style.transform = tr; it.style.opacity = op.toFixed(3);
+    it.style.transform = RM ? 'none' : tr; it.style.opacity = op.toFixed(3);
   }
   /* langsame Drift im Halten */
   var drift = (u-.5)*(L.k%2?-1:1)*1.6*vw;
-  L.tx.style.transform = 'translate3d('+drift.toFixed(1)+'px,0,0)';
-  if (L.act){ var o = actFocus ? 1 : clamp((t-.93)/.06,0,1); L.act.style.opacity = o; L.act.style.pointerEvents = o>.5?'auto':'none'; L.act.style.transform='translate3d(0,'+((1-eo(o))*24)+'px,0)'; }
+  L.tx.style.transform = RM ? 'none' : 'translate3d('+drift.toFixed(1)+'px,0,0)';
+  if (L.act){ var o = actFocus ? 1 : clamp((t-.93)/.06,0,1); L.act.style.opacity = o; L.act.style.pointerEvents = o>.5?'auto':'none'; L.act.style.transform=RM?'none':'translate3d(0,'+((1-eo(o))*24)+'px,0)'; }
 }
 
 /* ====== Bildsequenz laden (progressiv) und zeichnen ====== */
