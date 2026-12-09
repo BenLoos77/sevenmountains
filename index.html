@@ -755,11 +755,6 @@ $$('.rv').forEach(function(el){
     gsap.fromTo($('.gi',l),{yPercent:110},{yPercent:0,duration:1.3,ease:'power4.out',delay:i*.12,scrollTrigger:{trigger:'#grdH',start:'top 82%',once:true}}); });
   gsap.fromTo('.five li',{scaleX:0},{scaleX:1,ease:'none',stagger:.22,scrollTrigger:{trigger:'.five',start:'top 88%',end:'bottom 52%',scrub:true}});
 })();
-(function(){ /* Team: Portraet taucht auf, Wasserlinie steigt mit dem Scrollen */
-  if (RM) return; var ph = $('#tmPh'); if (!ph) return; var im = $('img',ph);
-  gsap.fromTo(ph,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:ph,start:'top 92%',end:'top 38%',scrub:.6}});
-  gsap.fromTo(im,{scale:1.14,yPercent:6},{scale:1,yPercent:0,ease:'none',scrollTrigger:{trigger:ph,start:'top 92%',end:'bottom 30%',scrub:.6}});
-})();
 (function(){ /* Wie wir arbeiten: auf Desktop gepinnt, horizontal gescrollt */
   var mm = gsap.matchMedia();
   mm.add('(min-width:821px)', function(){
