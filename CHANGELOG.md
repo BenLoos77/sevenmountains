@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-13
+- Mail-Link am Seitenende: Sprung beim Verlassen mit der Maus behoben (Magnet-Effekt über GSAP, bei reduzierter Bewegung aus).
 - Team-Sektion mit Porträt auf Bens Wunsch wieder entfernt (EN, DE, FR), Bild aus dem Deploy genommen. Archiv: relaunch/web/archiv/team-sektion/.
 
 ## 2026-12-06 · relaunch-bergsee (Teststand)
